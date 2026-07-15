@@ -735,8 +735,10 @@ h2,
     .featured-work__pagination {
         position: static;
         display: flex;
+        width: fit-content;
+        margin-inline: auto;
         justify-content: center;
-        gap: 10px;
+        gap: 4px;
     }
 
     .hero {
