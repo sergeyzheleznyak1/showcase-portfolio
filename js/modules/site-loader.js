@@ -94,12 +94,12 @@ export const initSiteLoader = async () => {
     }
 
     loader.classList.add('site-loader--hidden');
-    document.body.classList.remove('is-loading');
-    document.body.classList.add('is-loaded');
 
     if (!prefersReducedMotion) {
         await delay(EXIT_DURATION);
     }
 
+    document.body.classList.remove('is-loading');
+    document.body.classList.add('is-loaded');
     loader.remove();
 };
