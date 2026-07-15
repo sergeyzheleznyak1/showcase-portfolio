@@ -466,7 +466,7 @@ h2,
 
 @keyframes scrolling-header {
     from {
-        opacity: 0.93;
+        opacity: 1;
     }
 
     to {
