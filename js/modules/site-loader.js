@@ -1,33 +1,27 @@
 const FAKE_PROGRESS = 0.82;
-const FAKE_DURATION = 820;
-const READY_DELAY = 220;
-const EXIT_DURATION = 360;
+const FAKE_DURATION = 420;
+const READY_DELAY = 80;
+const EXIT_DURATION = 240;
 const PROGRESS_PROPERTY = '--loader-progress';
 
 const delay = (duration) => new Promise((resolve) => {
     window.setTimeout(resolve, duration);
 });
 
-const waitForPageLoad = () => {
-    if (document.readyState === 'complete') {
+const waitForDomReady = () => {
+    if (document.readyState !== 'loading') {
         return Promise.resolve();
     }
 
     return new Promise((resolve) => {
-        window.addEventListener('load', resolve, { once: true });
+        document.addEventListener('DOMContentLoaded', resolve, { once: true });
     });
 };
 
-const waitForFonts = () => {
-    if (!document.fonts?.ready) {
-        return Promise.resolve();
-    }
-
-    return document.fonts.ready;
-};
-
-const waitForImages = () => {
-    const images = [...document.images];
+const waitForCriticalImages = () => {
+    const images = [
+        ...document.querySelectorAll('img[fetchpriority="high"], img:not([loading="lazy"])'),
+    ];
 
     return Promise.allSettled(images.map((image) => {
         if (image.complete && image.naturalWidth > 0) {
@@ -46,9 +40,8 @@ const waitForImages = () => {
 };
 
 const waitForAssets = () => Promise.allSettled([
-    waitForPageLoad(),
-    waitForFonts(),
-    waitForImages(),
+    waitForDomReady(),
+    waitForCriticalImages(),
 ]);
 
 const animateFakeProgress = (loader) => new Promise((resolve) => {

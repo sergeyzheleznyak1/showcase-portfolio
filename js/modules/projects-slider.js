@@ -1,9 +1,38 @@
-export const initFeaturedWorkSlider = (Swiper) => {
-    const featuredWork = document.querySelector('.featured-work');
+const SWIPER_SRC = 'js/libs/swiper-bundle.min.js?v=12';
+let swiperLoadPromise;
 
-    if (!featuredWork) {
-        return;
+const loadSwiper = () => {
+    if (window.Swiper) {
+        return Promise.resolve(window.Swiper);
     }
+
+    if (swiperLoadPromise) {
+        return swiperLoadPromise;
+    }
+
+    swiperLoadPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+
+        script.src = SWIPER_SRC;
+        script.async = true;
+        script.onload = () => {
+            if (window.Swiper) {
+                resolve(window.Swiper);
+                return;
+            }
+
+            reject(new Error('Swiper loaded without exposing window.Swiper'));
+        };
+        script.onerror = () => reject(new Error('Failed to load Swiper'));
+
+        document.head.append(script);
+    });
+
+    return swiperLoadPromise;
+};
+
+const initSwiper = (featuredWork, Swiper) => {
+    featuredWork.classList.add('is-slider-ready');
 
     new Swiper(featuredWork, {
         slidesPerView: 'auto',
@@ -31,18 +60,48 @@ export const initFeaturedWorkSlider = (Swiper) => {
                 `<button class="${className}" type="button" aria-label="Show project ${index + 1}"></button>`
             ),
         },
-        keyboard: true,
+        keyboard: {
+            enabled: true,
+            onlyInViewport: true,
+        },
         mousewheel: {
             enabled: true,
             forceToAxis: true,
             releaseOnEdges: false,
         },
-        // autoplay: {
-        //     delay: 4000,
-        //     disableOnInteraction: true,
-        //     pauseOnMouseEnter: true,
-        //     waitForTransition: true,
-        // },
+    });
+};
+
+export const initFeaturedWorkSlider = () => {
+    const featuredWork = document.querySelector('.featured-work');
+
+    if (!featuredWork) {
+        return;
+    }
+
+    const setup = () => {
+        loadSwiper()
+            .then((Swiper) => initSwiper(featuredWork, Swiper))
+            .catch(() => {
+                featuredWork.classList.remove('is-slider-ready');
+            });
+    };
+
+    if (!('IntersectionObserver' in window)) {
+        setup();
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) {
+            return;
+        }
+
+        observer.disconnect();
+        setup();
+    }, {
+        rootMargin: '600px 0px',
     });
 
+    observer.observe(featuredWork);
 };

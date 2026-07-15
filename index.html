@@ -16,9 +16,9 @@
     <title>Serhii Zhelezniak — Frontend Developer</title>
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
-    <link rel="stylesheet" href="css/swiper-bundle.min.css" />
+    <link rel="preload" href="fonts/Menlo-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="img/person.webp" as="image" type="image/webp" fetchpriority="high" />
     <link rel="stylesheet" href="css/styles.css" />
-    <script src="js/libs/swiper-bundle.min.js?v=12"></script>
     <script type="module" src="js/main.js?v=1"></script>
     <noscript>
         <style>
@@ -33,7 +33,14 @@
             body.is-loading .page,
             body.is-loading .contacts {
                 opacity: 1;
+            }
+
+            body.is-loading .page {
                 transform: none;
+            }
+
+            body.is-loading .contacts {
+                transform: translate3d(-50%, 0, 0);
             }
         </style>
     </noscript>
@@ -44,8 +51,8 @@
         <section class="hero container" id="home" aria-labelledby="hero-title">
             <h1 class="visually-hidden" id="hero-title">Serhii Zhelezniak — Frontend Developer Portfolio</h1>
             <div class="hero__portrait-frame">
-                <img class="hero__portrait" src="img/person.webp" width="1170" height="1170"
-                    alt="Serhii Zhelezniak beside his workspace" />
+                <img class="hero__portrait" src="img/person.webp" width="480" height="480"
+                    alt="Serhii Zhelezniak beside his workspace" fetchpriority="high" decoding="async" />
                 <span class="hero__portrait-badge" aria-hidden="true">Open to work</span>
             </div>
             <p class="hero__description">Hi, I’m Serhii — a <strong class="mark">Frontend
@@ -67,16 +74,18 @@
                 <div class="featured-work__track swiper-wrapper">
                     <a class="work-card swiper-slide" href="https://sergeyzheleznyak1.github.io/future-tech/"
                         target="_blank" rel="noreferrer" aria-label="Open FutureTech project">
-                        <img src="img/work-1.webp" width="1536" height="1024"
-                            alt="FutureTech responsive website interface" />
+                        <img src="img/work-1.webp" width="1376" height="1032"
+                            alt="FutureTech responsive website interface" loading="lazy" decoding="async"
+                            sizes="(max-width: 688px) 100vw, 688px" />
                         <p><strong>FutureTech</strong> — Responsive multi-page website with reusable components,
                             animations and accessibility support</p>
                     </a>
 
                     <a class="work-card swiper-slide" href="https://sergeyzheleznyak1.github.io/eyewear-landing-page/"
                         target="_blank" rel="noreferrer" aria-label="Open SOVA eyewear landing page">
-                        <img src="img/work-2.webp" width="1536" height="1024"
-                            alt="SOVA eyewear landing page interface" />
+                        <img src="img/work-2.webp" width="1376" height="1032"
+                            alt="SOVA eyewear landing page interface" loading="lazy" decoding="async"
+                            sizes="(max-width: 688px) 100vw, 688px" />
                         <p><strong>SOVA</strong> — Concept eyewear landing page focused on motion, accessibility, and
                             performance</p>
                     </a>

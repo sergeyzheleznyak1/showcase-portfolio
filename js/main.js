@@ -12,6 +12,4 @@ if (!supportsScrollTimeline) {
     initHeroFade();
 }
 
-if (window.Swiper) {
-    initFeaturedWorkSlider(window.Swiper);
-}
+initFeaturedWorkSlider();
