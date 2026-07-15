@@ -321,14 +321,12 @@ a[class] {
     inset: 2px;
     display: block;
     background-color: var(--color-text);
-    transform: scaleX(0.12);
+    transform: scaleX(var(--loader-progress, 0.08));
     transform-origin: left center;
-    animation: site-loader-progress 880ms cubic-bezier(0.87, 0, 0.13, 1) infinite alternate;
-    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .site-loader--ready .site-loader__bar {
-    animation: none;
     transform: scaleX(1);
 }
 
@@ -363,16 +361,6 @@ body.is-loading .pixel-field {
     display: grid;
     gap: var(--section-space);
     padding-block: 100px;
-}
-
-@keyframes site-loader-progress {
-    from {
-        transform: scaleX(0.12);
-    }
-
-    to {
-        transform: scaleX(0.72);
-    }
 }
 
 .pixel-field {
