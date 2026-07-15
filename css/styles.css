@@ -391,11 +391,9 @@ h2,
     touch-action: pan-y;
 }
 
-.about,
-.development-foundation,
-.ai-workflow,
-.continuous-growth,
-.footer {
+.content-stack {
+    display: grid;
+    gap: 48px;
     background-color: var(--color-page);
 }
 
@@ -640,7 +638,8 @@ body.is-loading .contacts {
     }
 
     .page,
-    .page__foreground {
+    .page__foreground,
+    .content-stack {
         gap: 32px;
     }
 
