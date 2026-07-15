@@ -1,5 +1,5 @@
-# Serhii Zhelezniak Portfolio
+# Personal Portfolio
 
-Personal portfolio website for Serhii Zhelezniak, focused on frontend development work, approach, and contact links.
+This is my personal presentation website.
 
-The site presents selected projects, development principles, and a short introduction for potential collaborators or employers.
+Here I introduce myself, show selected frontend projects, and share the way I approach interface development.
