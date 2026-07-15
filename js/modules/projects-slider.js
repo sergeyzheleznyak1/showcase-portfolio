@@ -37,12 +37,12 @@ export const initFeaturedWorkSlider = (Swiper) => {
             forceToAxis: true,
             releaseOnEdges: false,
         },
-        autoplay: {
-            delay: 4000,
-            disableOnInteraction: true,
-            pauseOnMouseEnter: true,
-            waitForTransition: true,
-        },
+        // autoplay: {
+        //     delay: 4000,
+        //     disableOnInteraction: true,
+        //     pauseOnMouseEnter: true,
+        //     waitForTransition: true,
+        // },
     });
 
 };

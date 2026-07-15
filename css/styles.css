@@ -520,6 +520,12 @@ h2,
     cursor: help;
 }
 
+.hero__portrait-frame::before {
+    content: "";
+    position: absolute;
+    inset: -48px -16px -16px;
+}
+
 .hero__portrait-frame::after {
     content: "";
     position: absolute;
@@ -549,11 +555,13 @@ h2,
     position: absolute;
     bottom: calc(100% + 10px);
     left: 0;
+    display: block;
     padding: 5px 8px;
     background-color: var(--color-text);
     color: var(--color-page);
     font-size: 14px;
     font-weight: 700;
+    line-height: 1.2;
     white-space: nowrap;
     opacity: 0;
     transform: translate3d(0, 6px, 0);
@@ -561,6 +569,7 @@ h2,
         opacity var(--duration-hover) var(--ease-out),
         transform var(--duration-hover) var(--ease-out);
     pointer-events: none;
+    z-index: 1;
 }
 
 @media (hover: hover) and (pointer: fine) {
