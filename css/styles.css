@@ -234,7 +234,7 @@ body {
     color: var(--color-text);
 }
 
-body.is-loading {
+.site--loading {
     overflow: hidden;
 }
 
@@ -335,13 +335,13 @@ a[class] {
     transition-delay: 80ms;
 }
 
-body.is-loading .page {
+.site--loading .page {
     opacity: 0;
     transform: translate3d(0, 8px, 0);
     transition-delay: 0ms;
 }
 
-body.is-loading .contacts {
+.site--loading .contacts {
     opacity: 0;
     transform: translate3d(-50%, calc(100% + 16px), 0);
     transition-delay: 0ms;
@@ -355,15 +355,14 @@ body.is-loading .contacts {
     padding-block: 100px;
 }
 
-section {
+.section {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     row-gap: calc(var(--section-space) / 3);
 }
 
-h2,
-.h2 {
+.section__title {
     font-size: 20px;
     font-weight: 700;
 }
@@ -397,13 +396,13 @@ h2,
     gap: 24px;
 }
 
-.featured-work.is-slider-ready {
+.featured-work--ready {
     width: 100%;
     overflow: hidden;
     touch-action: pan-y;
 }
 
-.featured-work.is-slider-ready .featured-work__track {
+.featured-work--ready .featured-work__track {
     position: relative;
     z-index: 1;
     display: flex;
@@ -414,7 +413,7 @@ h2,
     transition-timing-function: var(--swiper-wrapper-transition-timing-function, var(--ease-in-out));
 }
 
-.featured-work.is-slider-ready .work-card {
+.featured-work--ready .work-card {
     flex-shrink: 0;
 }
 
@@ -422,7 +421,7 @@ h2,
     display: none;
 }
 
-.featured-work__pagination-bullet {
+.featured-work__pagination-button {
     position: relative;
     display: block;
     width: 24px;
@@ -433,7 +432,7 @@ h2,
     background: transparent;
 }
 
-.featured-work__pagination-bullet::after {
+.featured-work__pagination-button::after {
     content: "";
     position: absolute;
     top: 50%;
@@ -444,7 +443,7 @@ h2,
     transform: translate3d(-50%, -50%, 0);
 }
 
-.featured-work__pagination-bullet--active::after {
+.featured-work__pagination-button--active::after {
     background: var(--color-text);
 }
 
@@ -470,7 +469,7 @@ h2,
     text-underline-offset: 4px;
 }
 
-.work-card p {
+.work-card__description {
     margin-top: 24px;
     font-size: 14px;
 }
@@ -526,7 +525,7 @@ h2,
     }
 }
 
-.hero__portrait-frame {
+.hero__portrait {
     position: relative;
     width: 160px;
     height: 160px;
@@ -534,13 +533,13 @@ h2,
     cursor: help;
 }
 
-.hero__portrait-frame::before {
+.hero__portrait::before {
     content: "";
     position: absolute;
     inset: -48px -16px -16px;
 }
 
-.hero__portrait-frame::after {
+.hero__portrait::after {
     content: "";
     position: absolute;
     right: -8px;
@@ -557,7 +556,7 @@ h2,
     pointer-events: none;
 }
 
-.hero__portrait {
+.hero__portrait-image {
     display: block;
     width: 160px;
     height: 160px;
@@ -565,7 +564,7 @@ h2,
     object-position: 38% 50%;
 }
 
-.hero__portrait-badge {
+.hero__badge {
     position: absolute;
     bottom: calc(100% + 10px);
     left: 0;
@@ -587,12 +586,12 @@ h2,
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .hero__portrait-frame:hover .hero__portrait-badge {
+    .hero__portrait:hover .hero__badge {
         opacity: 1;
         transform: translate3d(0, 0, 0);
     }
 
-    .hero__portrait-frame:hover::after {
+    .hero__portrait:hover::after {
         border-color: var(--color-text);
         opacity: 1;
         transform: translate3d(2px, 2px, 0);
@@ -699,7 +698,7 @@ h2,
 }
 
 @media (max-width: 767px) {
-    h2, .h2 {
+    .section__title {
         font-size: 18px;
     }
 
@@ -754,24 +753,24 @@ h2,
     .page,
     .contacts,
     .work-card,
-    .hero__portrait-frame::after,
-    .hero__portrait-badge,
+    .hero__portrait::after,
+    .hero__badge,
     .contacts__link {
         transition-duration: var(--duration-interactive);
     }
 
     .page,
-    body.is-loading .page {
+    .site--loading .page {
         transform: none;
     }
 
     .contacts,
-    body.is-loading .contacts {
+    .site--loading .contacts {
         transform: translate3d(-50%, 0, 0);
     }
 
     .work-card:hover,
-    .hero__portrait-frame:hover::after,
+    .hero__portrait:hover::after,
     .contacts__link:hover,
     .contacts__link:active {
         transform: none;

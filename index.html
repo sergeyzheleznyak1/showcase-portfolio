@@ -26,34 +26,34 @@
                 display: none;
             }
 
-            body.is-loading {
+            body.site--loading {
                 overflow: auto;
             }
 
-            body.is-loading .page,
-            body.is-loading .contacts {
+            body.site--loading .page,
+            body.site--loading .contacts {
                 opacity: 1;
             }
 
-            body.is-loading .page {
+            body.site--loading .page {
                 transform: none;
             }
 
-            body.is-loading .contacts {
+            body.site--loading .contacts {
                 transform: translate3d(-50%, 0, 0);
             }
         </style>
     </noscript>
 </head>
 
-<body class="is-loading">
+<body class="site site--loading">
     <main class="page">
         <section class="hero container" id="home" aria-labelledby="hero-title">
             <h1 class="visually-hidden" id="hero-title">Serhii Zhelezniak — Frontend Developer Portfolio</h1>
-            <div class="hero__portrait-frame">
-                <img class="hero__portrait" src="img/person.webp" width="480" height="480"
+            <div class="hero__portrait">
+                <img class="hero__portrait-image" src="img/person.webp" width="480" height="480"
                     alt="Serhii Zhelezniak beside his workspace" fetchpriority="high" decoding="async" />
-                <span class="hero__portrait-badge" aria-hidden="true">Open to work</span>
+                <span class="hero__badge" aria-hidden="true">Open to work</span>
             </div>
             <p class="hero__description">Hi, I’m Serhii — a <strong class="mark">Frontend
                     Developer</strong> creating modern web interfaces.</p>
@@ -77,7 +77,8 @@
                         <img src="img/work-1.webp" width="1376" height="1032"
                             alt="FutureTech responsive website interface" loading="lazy" decoding="async"
                             sizes="(max-width: 688px) 100vw, 688px" />
-                        <p><strong>FutureTech</strong> — Responsive multi-page website with reusable components,
+                        <p class="work-card__description"><strong>FutureTech</strong> — Responsive multi-page website
+                            with reusable components,
                             animations and accessibility support</p>
                     </a>
 
@@ -86,38 +87,38 @@
                         <img src="img/work-2.webp" width="1376" height="1032"
                             alt="SOVA eyewear landing page interface" loading="lazy" decoding="async"
                             sizes="(max-width: 688px) 100vw, 688px" />
-                        <p><strong>SOVA</strong> — Concept eyewear landing page focused on motion, accessibility, and
+                        <p class="work-card__description"><strong>SOVA</strong> — Concept eyewear landing page focused
+                            on motion, accessibility, and
                             performance</p>
                     </a>
                 </div>
                 <div class="featured-work__pagination" aria-label="Featured projects pagination"></div>
             </section>
 
-            <section class="about container" id="about" aria-labelledby="about-title">
-                <h2 id="about-title" class="h2 mark">How I Work</h2>
+            <section class="section container" id="about" aria-labelledby="about-title">
+                <h2 id="about-title" class="section__title mark">How I Work</h2>
                 <p>I develop interfaces by combining high-quality visual implementation with well-designed technical
                     architecture. It is important to me that an interface is not only accurate to the design, but also
                     remains clear, performant, and easy to maintain after release.</p>
             </section>
 
-            <section class="development-foundation container" aria-labelledby="development-foundation-title">
-                <h2 id="development-foundation-title" class="h2 mark">Development Principles</h2>
+            <section class="section container" aria-labelledby="development-foundation-title">
+                <h2 id="development-foundation-title" class="section__title mark">Development Principles</h2>
                 <p>My approach is based on combining engineering practices with a focus on user experience. Semantic
                     HTML, project architecture, performance, accessibility, and interface interactions are as much a
                     part of development to me as writing code.</p>
             </section>
 
-            <section class="ai-workflow container" id="ai-workflow" aria-labelledby="ai-workflow-title">
-                <h2 id="ai-workflow-title" class="h2 mark">AI as an Engineering Tool</h2>
+            <section class="section container" id="ai-workflow" aria-labelledby="ai-workflow-title">
+                <h2 id="ai-workflow-title" class="section__title mark">AI as an Engineering Tool</h2>
                 <p>I integrate AI models into my daily workflow, create instructions for AI agents, explore different
                     approaches to automation, and use AI to analyze interfaces, find technical solutions, and accelerate
                     development.
                 </p>
             </section>
 
-            <section class="continuous-growth container" id="continuous-growth"
-                aria-labelledby="continuous-growth-title">
-                <h2 id="continuous-growth-title" class="h2 mark">Continuous Growth</h2>
+            <section class="section container" id="continuous-growth" aria-labelledby="continuous-growth-title">
+                <h2 id="continuous-growth-title" class="section__title mark">Continuous Growth</h2>
                 <p>I regularly explore modern frontend development practices, analyze well-crafted interfaces, and work
                     on my own technical projects and publications. This helps me bring new ideas into real-world
                     projects instead of leaving them at the theoretical level.

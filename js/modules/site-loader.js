@@ -75,7 +75,7 @@ export const initSiteLoader = async () => {
     const loader = document.querySelector('.site-loader');
 
     if (!loader) {
-        document.body.classList.remove('is-loading');
+        document.body.classList.remove('site--loading');
         return;
     }
 
@@ -99,7 +99,7 @@ export const initSiteLoader = async () => {
         await delay(EXIT_DURATION);
     }
 
-    document.body.classList.remove('is-loading');
-    document.body.classList.add('is-loaded');
+    document.body.classList.remove('site--loading');
+    document.body.classList.add('site--loaded');
     loader.remove();
 };

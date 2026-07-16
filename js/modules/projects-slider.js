@@ -32,7 +32,7 @@ const loadSwiper = () => {
 };
 
 const initSwiper = (featuredWork, Swiper) => {
-    featuredWork.classList.add('is-slider-ready');
+    featuredWork.classList.add('featured-work--ready');
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -56,8 +56,8 @@ const initSwiper = (featuredWork, Swiper) => {
         pagination: {
             el: '.featured-work__pagination',
             clickable: true,
-            bulletClass: 'featured-work__pagination-bullet',
-            bulletActiveClass: 'featured-work__pagination-bullet--active',
+            bulletClass: 'featured-work__pagination-button',
+            bulletActiveClass: 'featured-work__pagination-button--active',
             renderBullet: (index, className) => (
                 `<button class="${className}" type="button" aria-label="Show project ${index + 1}"></button>`
             ),
@@ -85,7 +85,7 @@ export const initFeaturedWorkSlider = () => {
         loadSwiper()
             .then((Swiper) => initSwiper(featuredWork, Swiper))
             .catch(() => {
-                featuredWork.classList.remove('is-slider-ready');
+                featuredWork.classList.remove('featured-work--ready');
             });
     };
 
