@@ -34,6 +34,8 @@ const loadSwiper = () => {
 const initSwiper = (featuredWork, Swiper) => {
     featuredWork.classList.add('is-slider-ready');
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     new Swiper(featuredWork, {
         slidesPerView: 'auto',
         centeredSlides: true,
@@ -41,7 +43,7 @@ const initSwiper = (featuredWork, Swiper) => {
         watchOverflow: true,
         spaceBetween: 0,
         roundLengths: true,
-        speed: 700,
+        speed: prefersReducedMotion ? 0 : 420,
         threshold: 5,
         grabCursor: false,
         a11y: {

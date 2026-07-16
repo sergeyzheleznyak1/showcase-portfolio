@@ -204,22 +204,6 @@ svg * {
     border-color: currentColor;
 }
 
-/**
-  Удаляем все анимации и переходы для людей,
-  которые предпочитают их не использовать
- */
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    ::before,
-    ::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-}
-
 :root {
     --color-page: #0f0f76;
     --color-text: #ffffff;
@@ -228,13 +212,16 @@ svg * {
     --container-padding-x: 24px;
     --section-space: 48px;
     --duration-fast: 120ms;
-    --duration-interactive: 160ms;
-    --duration-hover: 180ms;
-    --duration-medium: 220ms;
+    --duration-interactive: 150ms;
+    --duration-hover: 150ms;
+    --duration-medium: 250ms;
     --duration-loader-exit: 360ms;
     --duration-page-enter: 420ms;
-    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --ease-interactive: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-linear: linear;
+    --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-interactive: var(--ease-in-out);
 }
 
 body {
@@ -292,7 +279,7 @@ a[class] {
     background-color: var(--color-page);
     color: var(--color-text);
     transition:
-        opacity var(--duration-loader-exit) var(--ease-out),
+        opacity var(--duration-loader-exit) var(--ease-in),
         visibility var(--duration-loader-exit) step-end;
 }
 
@@ -326,7 +313,7 @@ a[class] {
     inset: 2px;
     display: block;
     background-color: var(--color-text);
-    transform: scaleX(var(--loader-progress, 0.08));
+    transform: scaleX(0.08);
     transform-origin: left center;
     transition: transform var(--duration-medium) var(--ease-out);
 }
@@ -424,7 +411,7 @@ h2,
     height: 100%;
     gap: 0;
     transition-property: transform;
-    transition-timing-function: var(--swiper-wrapper-transition-timing-function, initial);
+    transition-timing-function: var(--swiper-wrapper-transition-timing-function, var(--ease-in-out));
 }
 
 .featured-work.is-slider-ready .work-card {
@@ -469,7 +456,7 @@ h2,
     width: 100%;
     max-width: calc(var(--container-width) + var(--container-padding-x) * 2);
     padding: 16px var(--container-padding-x);
-    transition: transform var(--duration-medium) var(--ease-out);
+    transition: transform var(--duration-medium) var(--ease-interactive);
     transform-origin: center center;
 }
 
@@ -490,7 +477,7 @@ h2,
 
 @media (hover: hover) and (pointer: fine) {
     .work-card:hover {
-        transform: scale(1.05);
+        transform: scale(1.025);
     }
 }
 
@@ -683,10 +670,11 @@ h2,
     justify-content: center;
     border-radius: 24px;
     white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
     transition:
-        background-color var(--duration-interactive) var(--ease-interactive),
-        color var(--duration-interactive) var(--ease-interactive),
-        transform var(--duration-fast) var(--ease-interactive);
+        background-color var(--duration-hover) var(--ease-interactive),
+        color var(--duration-hover) var(--ease-interactive),
+        transform var(--duration-hover) var(--ease-interactive);
 }
 
 .contacts__link--resume {
@@ -694,7 +682,8 @@ h2,
 }
 
 .contacts__link:active {
-    transform: scale(0.97);
+    background: var(--color-page);
+    color: var(--color-text);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -752,6 +741,40 @@ h2,
     .contacts {
         width: max-content;
         bottom: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .site-loader__bar,
+    .site-loader,
+    .page,
+    .contacts,
+    .work-card,
+    .hero__portrait-frame::after,
+    .hero__portrait-badge,
+    .contacts__link {
+        transition-duration: var(--duration-interactive);
+    }
+
+    .page,
+    body.is-loading .page {
+        transform: none;
+    }
+
+    .contacts,
+    body.is-loading .contacts {
+        transform: translate3d(-50%, 0, 0);
+    }
+
+    .work-card:hover,
+    .hero__portrait-frame:hover::after,
+    .contacts__link:hover,
+    .contacts__link:active {
+        transform: none;
     }
 }
 

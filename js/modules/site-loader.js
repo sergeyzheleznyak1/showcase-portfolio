@@ -2,7 +2,6 @@ const FAKE_PROGRESS = 0.82;
 const FAKE_DURATION = 420;
 const READY_DELAY = 80;
 const EXIT_DURATION = 240;
-const PROGRESS_PROPERTY = '--loader-progress';
 
 const delay = (duration) => new Promise((resolve) => {
     window.setTimeout(resolve, duration);
@@ -45,6 +44,13 @@ const waitForAssets = () => Promise.allSettled([
 ]);
 
 const animateFakeProgress = (loader) => new Promise((resolve) => {
+    const progressBar = loader.querySelector('.site-loader__bar');
+
+    if (!progressBar) {
+        resolve();
+        return;
+    }
+
     const startedAt = performance.now();
 
     const tick = (time) => {
@@ -52,7 +58,7 @@ const animateFakeProgress = (loader) => new Promise((resolve) => {
         const easedProgress = 1 - (1 - progress) ** 3;
         const value = 0.08 + (FAKE_PROGRESS - 0.08) * easedProgress;
 
-        loader.style.setProperty(PROGRESS_PROPERTY, value.toFixed(3));
+        progressBar.style.transform = `scaleX(${value.toFixed(3)})`;
 
         if (progress < 1) {
             window.requestAnimationFrame(tick);
@@ -81,6 +87,7 @@ export const initSiteLoader = async () => {
     ]);
 
     loader.classList.add('site-loader--ready');
+    loader.querySelector('.site-loader__bar')?.style.removeProperty('transform');
 
     if (!prefersReducedMotion) {
         await delay(READY_DELAY);
